@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home rescue guide</title>
+<meta name="claude:search" content="A searchable home repair guide with 6,600 electrician and plumber questions and answers for US homes, covering safety, wiring, plumbing, troubleshooting and appliance repair. You can search it, browse it by part and section, open emergency first-step cards, save questions, hear them read aloud and practise with flashcards. It has a safety-yellow and water-blue look, like a toolbox manual or field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1419);--ink:light-dark(#14181c,#eef2f5);--mute:light-dark(#56606a,#9aa7b2);--line:light-dark(#dfe3e7,#26313a);--card:light-dark(#f5f7f9,#151d24);--yel:#ffc400;--yink:#14181c;--blue:light-dark(#0057b8,#5aa9ff);--bluebg:light-dark(#e6f0fb,#0f2236);--red:light-dark(#c8102e,#ff6b7d);--redbg:light-dark(#fdeaed,#2a1216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+:lang(zh) body,:lang(zh) h1,:lang(zh) h2,:lang(zh) h3,:lang(zh) b{font-family:Barlow,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif}
+:lang(ja) body,:lang(ja) h1,:lang(ja) h2,:lang(ja) h3,:lang(ja) b{font-family:Barlow,"Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--yel);color:var(--yink);padding:22px 0 0}
+.top h1{font-size:clamp(34px,6vw,52px);font-weight:700}
+.top p{margin:6px 0 14px;font-weight:500;max-width:62ch}
+.tline{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#lang{min-height:44px;border:2px solid var(--yink);border-radius:10px;background:#fff;color:#14181c;padding:0 10px;font-size:16px;font-weight:600}
+.en-tag{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:6px;color:var(--mute)}
+.sbox{display:flex;gap:8px;background:#fff;border:3px solid var(--yink);border-radius:12px;padding:4px 4px 4px 14px;align-items:center}
+.sbox input{flex:1;border:0;outline:0;background:transparent;font-size:18px;min-height:44px;color:#14181c}
+.sbox button{border:0;background:var(--yink);color:#fff;border-radius:8px;min-height:44px;padding:0 16px;font-weight:600}
+nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+nav a{flex:none;color:var(--yink);text-decoration:none;font-weight:600;padding:10px 14px 12px;border-radius:10px 10px 0 0;min-height:44px}
+nav a.on{background:var(--bg);color:var(--ink)}
+#load{font-size:14px;margin:8px 0 0;min-height:1.4em}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="tline"><h1 data-t="title">Home rescue guide</h1><select id="lang" aria-label="Language"><option value="en">English</option><option value="zh">繁體中文</option><option value="de">Deutsch</option><option value="ja">日本語</option></select></div>
+  <p data-t="sub">6,600 electrician and plumber questions and answers for US homes: safety first, then how it works, how to fix it, and when to call a pro.</p>
+  <form class="sbox" id="sform" role="search">
+   <input id="q" type="search" data-tp="sph" placeholder="Search: breaker trips, toilet runs, water heater leak…" aria-label="Search the guide" autocomplete="off">
+   <button type="submit" data-t="search">Search</button>
+  </form>
+  <div id="load">Loading…</div>
+  <nav id="nav">
+   <a href="#emergency" data-v="emergency" data-t="n_em">Emergency</a>
+   <a href="#browse" data-v="browse" data-t="n_br">Browse</a>
+   <a href="#saved" data-v="saved" data-t="n_sv">Saved</a>
+   <a href="#practice" data-v="practice" data-t="n_pr">Practice</a>
+   <a href="#myhome" data-v="myhome" data-t="n_mh">My home</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+main{padding:22px 0 60px}
+.view{display:none}.view.on{display:block}
+h2{font-size:clamp(28px,4.4vw,40px);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.etile{display:flex;gap:12px;align-items:center;text-align:left;background:var(--redbg);border:2px solid var(--red);border-radius:14px;padding:14px;min-height:76px}
+.etile svg{flex:none;width:42px;height:42px;color:var(--red)}
+.etile b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1.05}
+.etile span{font-size:14px;color:var(--mute)}
+.etile.w{background:var(--bluebg);border-color:var(--blue)}.etile.w svg{color:var(--blue)}
+.call{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600}
+.edet{margin-top:18px;border:2px solid var(--red);border-radius:14px;padding:18px}
+.edet.w{border-color:var(--blue)}
+.edet h3{font-size:30px;margin-bottom:10px}
+.edet ol{margin:0;padding-left:1.4em}.edet li{margin:6px 0}
+.edet .warn{color:var(--red);font-weight:600}
+</style>
+<main class="wrap">
+<section class="view" id="v-emergency">
+ <h2 data-t="em_h">Something is wrong right now?</h2>
+ <p class="lead" data-t="em_p">Tap the problem for the first safe steps, then the related questions from the guide. If anyone is hurt, there is fire, or you smell gas, get out and call 911 first.</p>
+ <div class="egrid" id="egrid"></div>
+ <div id="edet"></div>
+ <p class="call" data-t="em_call">Fire, injury, gas smell or a carbon monoxide alarm: leave the house and call 911 from outside. For gas, also call your gas company's emergency line.</p>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{font-weight:500;color:var(--mute)}.chip.on small{color:inherit;opacity:.75}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px;margin-bottom:18px}
+.sec{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;min-height:44px;display:flex;gap:10px;align-items:center}
+.sec.on{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.sec i{font-style:normal;margin-left:auto;font-size:13px;color:var(--mute);flex:none}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;width:60px;flex:none}.bar b{display:block;height:100%;background:var(--blue)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;color:var(--mute);font-size:15px}
+.tools select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px}
+</style>
+<section class="view" id="v-browse">
+ <h2 data-t="br_h">Browse the guide</h2>
+ <p class="lead" data-t="br_p">Eleven parts, 120 sections. Pick a part, then a section. The blue bar shows how much of a section you have marked as learned.</p>
+ <div class="chips" id="parts"></div>
+ <div class="secs" id="secs"></div>
+ <div id="blist"></div>
+</section>
+
+<style>
+.qc{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px;background:var(--bg)}
+.qc.learned{border-left:6px solid var(--blue)}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qh h3{font-family:Barlow,sans-serif;font-weight:600;font-size:19px;line-height:1.3;flex:1}
+.qn{font-size:13px;color:var(--mute);margin-bottom:4px}
+.qn a{color:var(--blue)}
+.qc p{margin:8px 0 0}
+.box{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15.5px}
+.box b{display:block;font-size:13px;margin-bottom:2px}
+.ex{background:var(--bluebg)}.ex b{color:var(--blue)}
+.sf{background:var(--redbg)}.sf b{color:var(--red)}
+.dg{background:var(--card);color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.acts button{border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:40px;padding:0 12px;font-size:15px}
+.acts button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.more{display:block;margin:8px auto 0;border:2px solid var(--ink);background:var(--bg);border-radius:10px;min-height:44px;padding:0 22px;font-weight:600}
+.hl{background:var(--yel);color:var(--yink);border-radius:2px}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<section class="view" id="v-search">
+ <h2 id="stitle">Search</h2>
+ <div class="tools"><span id="scount"></span>
+  <select id="spart" aria-label="Limit to part"><option value="">All parts</option></select>
+ </div>
+ <div id="slist"></div>
+</section>
+
+<section class="view" id="v-q">
+ <div id="qone"></div>
+</section>
+
+<section class="view" id="v-saved">
+ <h2 data-t="sv_h">Saved questions</h2>
+ <p class="lead" data-t="sv_p">Questions you starred, kept in this browser on this device.</p>
+ <div id="svlist"></div>
+</section>
+
+<style>
+.prac{border:3px solid var(--ink);border-radius:16px;padding:20px;max-width:820px}
+.prac h3{font-family:Barlow,sans-serif;font-weight:600;font-size:22px;line-height:1.3;margin:6px 0 14px}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pbtns button{min-height:48px;border-radius:10px;padding:0 18px;font-weight:600;border:2px solid var(--ink);background:var(--bg)}
+.pbtns .pri{background:var(--ink);color:var(--bg)}
+.stat{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 0}
+.stat div{font-size:14px;color:var(--mute)}.stat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:34px;color:var(--ink);line-height:1}
+</style>
+<section class="view" id="v-practice">
+ <h2 data-t="pr_h">Practice</h2>
+ <p class="lead" data-t="pr_p">Read the question, say your answer out loud, then show the answer. Mark it as learned or leave it to come back later.</p>
+ <div class="tools"><select id="ppart" aria-label="Practice part"><option value="">All parts</option></select>
+  <label><input type="checkbox" id="punl" checked> <span data-t="pr_un">Only questions not yet learned</span></label></div>
+ <div class="prac" id="prac"></div>
+ <div class="stat" id="pstat"></div>
+</section>
+
+<style>
+.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;max-width:1000px}
+.home label{display:block;font-weight:600;font-size:15px}
+.home input{display:block;width:100%;margin-top:4px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;background:var(--card)}
+.note{font-size:14px;color:var(--mute)}
+</style>
+<section class="view" id="v-myhome">
+ <h2 data-t="mh_h">My home: where things are</h2>
+ <p class="lead" data-t="mh_p">Fill this in before anything goes wrong, so you or anyone in the house can find the shutoffs fast. It stays in this browser on this device only.</p>
+ <div class="home" id="home"></div>
+ <p class="note" data-t="mh_n">Public numbers: emergency 911 (USA). Find your gas company's emergency number on your gas bill and write it above.</p>
+</section>
+</main>
+
+<style>
+#speak{position:fixed;right:16px;bottom:16px;display:none;background:var(--ink);color:var(--bg);border:0;border-radius:999px;min-height:48px;padding:0 20px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:14px;color:var(--mute)}
+</style>
+<button id="speak" type="button" data-t="stop">Stop reading</button>
+<footer><div class="wrap" data-t="foot">General guidance for learning, based on common US practice (NEC, IPC/UPC). Local codes, permits and licensing rules vary: check with your local building department, and call a licensed electrician, plumber or gas fitter for work beyond your skill.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('hrg_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hrg_'+k,JSON.stringify(v))}catch(e){}}};
+let QA=[],META={parts:{},say:{}},NAMES={},BYID=new Map(),SECS=[];
+const TR={en:null,zh:null,de:null,ja:null},IDX={};
+let saved=new Set(store.get('saved',[])),learned=new Set(store.get('learned',[]));
+let LANG=store.get('lang',null)||(/^zh/i.test(navigator.language)?'zh':/^de/i.test(navigator.language)?'de':/^ja/i.test(navigator.language)?'ja':'en');
+const PAGE=20;
+const SPEECH={en:'en-US',zh:'zh-TW',de:'de-DE',ja:'ja-JP'};
+
+/* ---------- interface text ---------- */
+const T={
+en:{title:'Home rescue guide',sub:'6,600 electrician and plumber questions and answers for US homes: safety first, then how it works, how to fix it, and when to call a pro.',sph:'Search: breaker trips, toilet runs, water heater leak…',search:'Search',n_em:'Emergency',n_br:'Browse',n_sv:'Saved',n_pr:'Practice',n_mh:'My home',
+ em_h:'Something is wrong right now?',em_p:'Tap the problem for the first safe steps, then the related questions from the guide. If anyone is hurt, there is fire, or you smell gas, get out and call 911 first.',em_call:'Fire, injury, gas smell or a carbon monoxide alarm: leave the house and call 911 from outside. For gas, also call your gas company\'s emergency line.',em_read:'Read these steps aloud',em_all:'All questions on this topic',em_from:'From the guide',
+ br_h:'Browse the guide',br_p:'Eleven parts, 120 sections. Pick a part, then a section. The blue bar shows how much of a section you have marked as learned.',qs:'questions',
+ sv_h:'Saved questions',sv_p:'Questions you starred, kept in this browser on this device.',sv_none:'Nothing saved yet. Tap “Save” on any question to keep it here.',
+ pr_h:'Practice',pr_p:'Read the question, say your answer out loud, then show the answer. Mark it as learned or leave it to come back later.',pr_un:'Only questions not yet learned',pr_show:'Show answer',pr_skip:'Skip',pr_got:'I knew it: mark learned',pr_next:'Not yet: next question',pr_done:'Nothing left here. You have learned every question in this choice. Pick another part or untick “Only questions not yet learned”.',st_l:'learned',st_g:'to go',st_p:'of the guide',st_s:'saved',
+ mh_h:'My home: where things are',mh_p:'Fill this in before anything goes wrong, so you or anyone in the house can find the shutoffs fast. It stays in this browser on this device only.',mh_n:'Public numbers: emergency 911 (USA). Find your gas company\'s emergency number on your gas bill and write it above.',
+ stop:'Stop reading',foot:'General guidance for learning, based on common US practice (NEC, IPC/UPC). Local codes, permits and licensing rules vary: check with your local building department, and call a licensed electrician, plumber or gas fitter for work beyond your skill.',
+ allp:'All parts',part:'Part',ex:'For example',sf:'Safety note',dg:'Picture it',say:'Read aloud',save:'Save',saved:'Saved',learn:'Mark learned',learned:'Learned',copy:'Copy',copied:'Copied',more:'Show more',left:'left',
+ found:'found',none:'No matches. Try fewer or simpler words, like “drain”, “GFCI” or “thermostat”.',typ:'Type a word or a problem above.',notf:'Question not found.',enonly:'English: not yet translated',ready:'questions ready.',loading:'Loading the questions…',loadfail:'The questions could not be loaded. Check your connection and reload the page.',nospeech:'Read-aloud is not available in this browser.',q:'Question',
+ home:[['Main water shutoff valve','e.g. garage wall, left of water heater'],['Street (curb) water shutoff','location, and the key or tool needed'],['Gas meter and shutoff','location'],['Main electrical panel','location'],['Sub-panel (if any)','location'],['Water heater','type, size, year'],['Furnace / boiler filter size','e.g. 16x25x1'],['Gas company emergency number','from your gas bill'],['Power company outage number','from your power bill'],['My plumber','name and phone'],['My electrician','name and phone'],['Other notes','anything else']]},
+zh:{title:'居家水電救援指南',sub:'6,600 則美國住宅水電問答：安全第一，再了解原理、動手修理，以及何時該找專業師傅。',sph:'搜尋：斷路器跳脫、馬桶一直流水、熱水器漏水…',search:'搜尋',n_em:'緊急狀況',n_br:'瀏覽',n_sv:'已收藏',n_pr:'練習',n_mh:'我的家',
+ em_h:'現在出狀況了嗎？',em_p:'點選問題，先看安全的第一步，再看指南中的相關問答。有人受傷、起火或聞到瓦斯味時，請先離開屋子並撥打 911。',em_call:'起火、受傷、聞到瓦斯味或一氧化碳警報響起：離開屋子，到室外撥打 911。瓦斯外洩時，也要打給瓦斯公司的緊急專線。',em_read:'朗讀這些步驟',em_all:'這個主題的所有問答',em_from:'指南中的相關問答',
+ br_h:'瀏覽指南',br_p:'共 11 個部分、120 個章節。先選部分，再選章節。藍色條表示該章節已標記為學會的比例。',qs:'題',
+ sv_h:'已收藏的問題',sv_p:'你加上星號的問題，只保存在這台裝置的這個瀏覽器中。',sv_none:'尚未收藏任何問題。在任一問題按「收藏」即可保存在這裡。',
+ pr_h:'練習',pr_p:'先讀題目，大聲說出你的答案，再顯示解答。可以標記為學會，或留待之後再複習。',pr_un:'只顯示尚未學會的問題',pr_show:'顯示解答',pr_skip:'跳過',pr_got:'我會了：標記為學會',pr_next:'還不熟：下一題',pr_done:'這個範圍的題目都已學會了。請選擇其他部分，或取消勾選「只顯示尚未學會的問題」。',st_l:'已學會',st_g:'待學',st_p:'完成比例',st_s:'已收藏',
+ mh_h:'我的家：重要設備在哪裡',mh_p:'請在出狀況之前先填好，讓你或家人能快速找到各種總開關。資料只保存在這台裝置的這個瀏覽器中。',mh_n:'公共電話：美國緊急電話 911。瓦斯公司的緊急電話印在瓦斯帳單上，請填在上方。',
+ stop:'停止朗讀',foot:'本指南為學習用的一般性說明，依據美國常見做法（NEC、IPC/UPC）。各地法規、施工許可與執照規定不同：請洽當地建管單位，超出自身能力的工作請找有執照的電工、水管工或瓦斯技師。',
+ allp:'全部',part:'第',ex:'實例',sf:'安全提醒',dg:'圖解構想',say:'朗讀',save:'收藏',saved:'已收藏',learn:'標記為學會',learned:'已學會',copy:'複製',copied:'已複製',more:'顯示更多',left:'題未顯示',
+ found:'題符合',none:'找不到符合的問題。試試更少或更簡單的詞，例如「排水」、「GFCI」或「溫控器」。',typ:'請在上方輸入關鍵字或問題。',notf:'找不到這個問題。',enonly:'英文：尚未翻譯',ready:'題已載入。',loading:'正在載入問答…',loadfail:'無法載入問答，請檢查網路連線後重新整理頁面。',nospeech:'這個瀏覽器不支援朗讀。',q:'問題',
+ home:[['自來水總開關','例如：車庫牆上、熱水器左邊'],['路邊（水錶箱）總開關','位置，以及需要的鑰匙或工具'],['瓦斯錶與瓦斯開關','位置'],['總配電盤','位置'],['分電盤（如有）','位置'],['熱水器','類型、容量、年份'],['暖氣爐／鍋爐濾網尺寸','例如：16x25x1'],['瓦斯公司緊急電話','見瓦斯帳單'],['電力公司停電報修電話','見電費帳單'],['我的水管師傅','姓名與電話'],['我的電工','姓名與電話'],['其他備註','其他事項']]},
+de:{title:'Notfallhilfe fürs Haus',sub:'6.600 Fragen und Antworten für Elektriker und Installateure in US-Häusern: zuerst Sicherheit, dann wie es funktioniert, wie man es repariert und wann man einen Profi ruft.',sph:'Suche: Sicherung fliegt raus, WC läuft nach, Boiler undicht…',search:'Suchen',n_em:'Notfall',n_br:'Durchsuchen',n_sv:'Gespeichert',n_pr:'Üben',n_mh:'Mein Haus',
+ em_h:'Gerade läuft etwas schief?',em_p:'Tippen Sie auf das Problem, um die ersten sicheren Schritte und die passenden Fragen aus dem Leitfaden zu sehen. Ist jemand verletzt, brennt es oder riecht es nach Gas: zuerst raus und 911 anrufen.',em_call:'Feuer, Verletzung, Gasgeruch oder CO-Alarm: Haus verlassen und von draußen 911 anrufen. Bei Gas zusätzlich die Notrufnummer des Gasversorgers anrufen.',em_read:'Schritte vorlesen',em_all:'Alle Fragen zu diesem Thema',em_from:'Aus dem Leitfaden',
+ br_h:'Leitfaden durchsuchen',br_p:'Elf Teile, 120 Abschnitte. Wählen Sie einen Teil und dann einen Abschnitt. Der blaue Balken zeigt, wie viel eines Abschnitts Sie als gelernt markiert haben.',qs:'Fragen',
+ sv_h:'Gespeicherte Fragen',sv_p:'Fragen, die Sie markiert haben, gespeichert in diesem Browser auf diesem Gerät.',sv_none:'Noch nichts gespeichert. Tippen Sie bei einer Frage auf „Speichern“.',
+ pr_h:'Üben',pr_p:'Lesen Sie die Frage, sagen Sie Ihre Antwort laut und zeigen Sie dann die Lösung. Markieren Sie sie als gelernt oder kommen Sie später darauf zurück.',pr_un:'Nur noch nicht gelernte Fragen',pr_show:'Antwort zeigen',pr_skip:'Überspringen',pr_got:'Gewusst: als gelernt markieren',pr_next:'Noch nicht: nächste Frage',pr_done:'Hier ist nichts mehr übrig: Sie haben alle Fragen dieser Auswahl gelernt. Wählen Sie einen anderen Teil oder entfernen Sie den Haken bei „Nur noch nicht gelernte Fragen“.',st_l:'gelernt',st_g:'offen',st_p:'des Leitfadens',st_s:'gespeichert',
+ mh_h:'Mein Haus: wo was ist',mh_p:'Füllen Sie dies aus, bevor etwas passiert, damit Sie und alle im Haus die Absperrungen schnell finden. Die Angaben bleiben nur in diesem Browser auf diesem Gerät.',mh_n:'Öffentliche Nummern: Notruf 911 (USA). Die Notrufnummer Ihres Gasversorgers steht auf der Gasrechnung; tragen Sie sie oben ein.',
+ stop:'Vorlesen stoppen',foot:'Allgemeine Hinweise zum Lernen, nach gängiger US-Praxis (NEC, IPC/UPC). Örtliche Vorschriften, Genehmigungen und Lizenzregeln sind unterschiedlich: Fragen Sie Ihre örtliche Baubehörde und rufen Sie für Arbeiten über Ihr Können hinaus einen zugelassenen Elektriker, Installateur oder Gasinstallateur.',
+ allp:'Alle Teile',part:'Teil',ex:'Beispiel',sf:'Sicherheitshinweis',dg:'Bildidee',say:'Vorlesen',save:'Speichern',saved:'Gespeichert',learn:'Als gelernt markieren',learned:'Gelernt',copy:'Kopieren',copied:'Kopiert',more:'Mehr zeigen',left:'übrig',
+ found:'gefunden',none:'Keine Treffer. Versuchen Sie weniger oder einfachere Wörter, z. B. „Abfluss“, „GFCI“ oder „Thermostat“.',typ:'Geben Sie oben ein Wort oder ein Problem ein.',notf:'Frage nicht gefunden.',enonly:'Englisch: noch nicht übersetzt',ready:'Fragen bereit.',loading:'Fragen werden geladen…',loadfail:'Die Fragen konnten nicht geladen werden. Prüfen Sie die Verbindung und laden Sie die Seite neu.',nospeech:'Vorlesen ist in diesem Browser nicht verfügbar.',q:'Frage',
+ home:[['Hauptwasserabsperrung','z. B. Garagenwand, links vom Boiler'],['Straßenabsperrung (Wasser)','Ort und benötigter Schlüssel'],['Gaszähler und Absperrung','Ort'],['Hauptverteiler','Ort'],['Unterverteiler (falls vorhanden)','Ort'],['Warmwasserbereiter','Typ, Größe, Baujahr'],['Filtergröße Heizung','z. B. 16x25x1'],['Notrufnummer Gasversorger','von der Gasrechnung'],['Störungsnummer Stromversorger','von der Stromrechnung'],['Mein Installateur','Name und Telefon'],['Mein Elektriker','Name und Telefon'],['Sonstiges','alles Weitere']]},
+ja:{title:'住まいのレスキューガイド',sub:'米国の住宅向け電気・配管の Q&A 6,600 問：まず安全、次にしくみ、直し方、そしてプロを呼ぶべきとき。',sph:'検索：ブレーカーが落ちる、トイレの水が止まらない、給湯器の水漏れ…',search:'検索',n_em:'緊急時',n_br:'一覧',n_sv:'保存済み',n_pr:'練習',n_mh:'わが家',
+ em_h:'いま何か起きていますか？',em_p:'問題をタップすると、まず安全な最初の手順、続いてガイド内の関連 Q&A が表示されます。けが人がいる、火が出ている、ガスの臭いがする場合は、まず屋外に出て 911 に電話してください。',em_call:'火災、けが、ガスの臭い、一酸化炭素警報：家を出て、屋外から 911 に電話。ガスの場合はガス会社の緊急窓口にも電話してください。',em_read:'手順を読み上げる',em_all:'このテーマの Q&A をすべて表示',em_from:'ガイドから',
+ br_h:'ガイドを見る',br_p:'11 部・120 節。部を選び、次に節を選びます。青いバーはその節で「習得済み」にした割合です。',qs:'問',
+ sv_h:'保存した質問',sv_p:'星を付けた質問。この端末のこのブラウザだけに保存されます。',sv_none:'まだ何も保存していません。質問の「保存」をタップするとここに残ります。',
+ pr_h:'練習',pr_p:'質問を読み、声に出して答えてから答えを表示します。習得済みにするか、あとで復習しましょう。',pr_un:'未習得の質問だけ',pr_show:'答えを表示',pr_skip:'スキップ',pr_got:'わかった：習得済みにする',pr_next:'まだ：次の質問',pr_done:'この範囲の質問はすべて習得済みです。別の部を選ぶか、「未習得の質問だけ」のチェックを外してください。',st_l:'習得済み',st_g:'残り',st_p:'ガイド全体',st_s:'保存',
+ mh_h:'わが家：どこに何があるか',mh_p:'何か起きる前に記入しておけば、あなたや家族が元栓や主幹をすぐに見つけられます。この端末のこのブラウザだけに保存されます。',mh_n:'公共の番号：緊急通報 911（米国）。ガス会社の緊急番号はガス料金の請求書に載っています。上に記入してください。',
+ stop:'読み上げを停止',foot:'学習用の一般的な説明で、米国の一般的な実務（NEC、IPC/UPC）に基づいています。地域の規定・許可・免許の規則は異なります。地元の建築部門に確認し、手に負えない作業は免許を持つ電気工事士・配管工・ガス工事業者に依頼してください。',
+ allp:'すべての部',part:'部',ex:'例',sf:'安全上の注意',dg:'図のイメージ',say:'読み上げ',save:'保存',saved:'保存済み',learn:'習得済みにする',learned:'習得済み',copy:'コピー',copied:'コピーしました',more:'さらに表示',left:'件',
+ found:'件ヒット',none:'該当なし。「排水」「GFCI」「サーモスタット」など、短く簡単な言葉で試してください。',typ:'上に言葉や症状を入力してください。',notf:'質問が見つかりません。',enonly:'英語：未翻訳',ready:'問を読み込みました。',loading:'Q&A を読み込み中…',loadfail:'Q&A を読み込めませんでした。接続を確認してページを再読み込みしてください。',nospeech:'このブラウザでは読み上げを使えません。',q:'質問',
+ home:[['水道の元栓','例：ガレージの壁、給湯器の左'],['道路側の止水栓','場所と必要な鍵・工具'],['ガスメーターと元栓','場所'],['主分電盤','場所'],['子分電盤（あれば）','場所'],['給湯器','種類・容量・年式'],['暖房のフィルターサイズ','例：16x25x1'],['ガス会社の緊急番号','ガス料金の請求書に記載'],['電力会社の停電窓口','電気料金の請求書に記載'],['かかりつけの配管工','名前と電話'],['かかりつけの電気工事士','名前と電話'],['その他メモ','その他']]}
+};
+const t=k=>T[LANG][k]??T.en[k];
+
+/* ---------- emergency cards ---------- */
+const IC={
+ gas:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 4c3 8 12 12 12 24a12 12 0 0 1-24 0c0-7 4-10 6-15 2 5 6 6 6 11"/></svg>',
+ co:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="7"/><path d="M24 6v4M24 38v4M6 24h4M38 24h4"/></svg>',
+ bolt:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M27 4 10 27h12l-3 17 19-25H26z"/></svg>',
+ person:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="24" cy="10" r="5"/><path d="M14 44l4-18-6-6 12 2 12-2-6 6 4 18M30 4l6 6-4 2"/></svg>',
+ breaker:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="4" width="28" height="40" rx="3"/><rect x="18" y="12" width="12" height="9"/><rect x="18" y="27" width="12" height="9"/><path d="M24 14v5"/></svg>',
+ drop:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 4C18 14 10 22 10 30a14 14 0 0 0 28 0c0-8-8-16-14-26z"/><path d="M17 31a7 7 0 0 0 7 7"/></svg>',
+ toilet:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M12 4h16v14H12zM6 20h36c0 9-6 14-12 15l2 9H16l2-9C12 34 6 29 6 20z"/></svg>',
+ heater:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="12" y="6" width="24" height="36" rx="10"/><path d="M20 2h8M24 30c-3 0-4-3-2-6 1 2 4 2 4-1 2 2 2 7-2 7z"/></svg>',
+ snow:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M24 4v40M7 14l34 20M7 34l34-20M19 6l5 5 5-5M19 42l5-5 5 5"/></svg>',
+ sewer:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M14 18h20M12 24h24M14 30h20"/></svg>'
+};
+const W=s=>`<span class="warn">${s}</span>`;
+const EM=[
+ {k:'gas',ic:'gas',q:'gas leak',
+  en:['I smell gas','Rotten-egg smell near stove, heater or meter',[W('Do not switch lights or appliances on or off, do not use a lighter or match, and do not start a car in an attached garage.'),'Get everyone out of the house now. Leave the door open behind you.','From outside and well away, call 911 and your gas company\'s emergency line.','Do not go back in until the gas company or fire department says it is safe.','Only shut the gas at the meter if the gas company tells you to and you know how.']],
+  zh:['聞到瓦斯味','爐子、暖氣或瓦斯錶附近有臭蛋味',[W('不要開關電燈或電器，不要使用打火機或火柴，也不要在相連的車庫發動汽車。'),'立刻讓所有人離開屋子，出去時門開著不要關。','到屋外遠處後，撥打 911 和瓦斯公司的緊急專線。','在瓦斯公司或消防隊確認安全之前，不要回到屋內。','只有在瓦斯公司要求而且你知道怎麼做時，才去關瓦斯錶的開關。']],
+  de:['Es riecht nach Gas','Geruch nach faulen Eiern an Herd, Heizung oder Zähler',[W('Kein Licht und kein Gerät ein- oder ausschalten, kein Feuerzeug oder Streichholz benutzen und kein Auto in einer angebauten Garage starten.'),'Alle sofort aus dem Haus bringen. Die Tür hinter sich offen lassen.','Von draußen und mit Abstand 911 und die Notrufnummer des Gasversorgers anrufen.','Erst wieder hineingehen, wenn Gasversorger oder Feuerwehr es freigeben.','Das Gas am Zähler nur absperren, wenn der Gasversorger es sagt und Sie wissen, wie es geht.']],
+  ja:['ガスの臭いがする','コンロ・暖房機・メーター付近で腐った卵の臭い',[W('照明や家電のスイッチを入れたり切ったりしない。ライターやマッチを使わない。家に接したガレージで車のエンジンをかけない。'),'すぐに全員を家の外へ。出るときドアは開けたままにする。','屋外の離れた場所から 911 とガス会社の緊急窓口に電話する。','ガス会社か消防が安全と言うまで家に戻らない。','メーターでガスを止めるのは、ガス会社に指示され、方法を知っている場合だけ。']]},
+ {k:'co',ic:'co',q:'carbon monoxide',
+  en:['CO alarm is sounding','Carbon monoxide detector beeping',['Get everyone, including pets, out into fresh air right away.','Call 911 from outside. Headache, dizziness, nausea or confusion are warning signs.','Do not go back in until the fire department has checked the air.','Before using them again, have the furnace, water heater, range and any fuel appliance checked by a qualified technician.']],
+  zh:['一氧化碳警報響了','一氧化碳偵測器發出嗶嗶聲',['立刻讓所有人（包括寵物）到戶外呼吸新鮮空氣。','到屋外撥打 911。頭痛、頭暈、噁心或意識混亂都是警訊。','在消防隊檢測空氣之前，不要回到屋內。','再次使用前，請合格技師檢查暖氣爐、熱水器、爐具及所有燃料型家電。']],
+  de:['CO-Melder schlägt Alarm','Kohlenmonoxidmelder piept',['Alle, auch Haustiere, sofort an die frische Luft bringen.','Von draußen 911 anrufen. Kopfschmerzen, Schwindel, Übelkeit oder Verwirrtheit sind Warnzeichen.','Erst wieder hineingehen, wenn die Feuerwehr die Luft geprüft hat.','Vor der nächsten Nutzung Heizung, Warmwasserbereiter, Herd und alle Brennstoffgeräte von einer Fachkraft prüfen lassen.']],
+  ja:['CO 警報が鳴っている','一酸化炭素警報器がピーピー鳴っている',['ペットも含め全員をすぐに外の新鮮な空気の中へ。','屋外から 911 に電話。頭痛・めまい・吐き気・意識の混乱は危険のサイン。','消防が空気を確認するまで家に戻らない。','再び使う前に、暖房炉・給湯器・レンジなど燃料を使う機器を資格のある技術者に点検してもらう。']]},
+ {k:'fire',ic:'bolt',q:'burning smell',
+  en:['Sparks, smoke or burning smell','From an outlet, switch, panel or appliance',[W('If there is flame or heavy smoke, get out and call 911.'),'Never throw water on an electrical fire. A class C (or ABC) extinguisher is for small fires only.','If it is safe to reach the panel with dry hands and dry feet, switch off that circuit\'s breaker, or the main breaker.','Unplug the appliance only if the plug and cord are not hot or damaged.','Leave the circuit off and have it checked by an electrician before using it again.']],
+  zh:['火花、冒煙或燒焦味','來自插座、開關、配電盤或電器',[W('如果有火焰或濃煙，立刻離開並撥打 911。'),'絕對不要用水撲滅電器火災。C 類（或 ABC 類）滅火器只適用於小火。','如果能用乾燥的手腳安全地走到配電盤，就關掉該迴路的斷路器或總開關。','只有在插頭和電線不燙、沒有損壞時，才拔掉電器插頭。','讓迴路保持關閉，請電工檢查後再使用。']],
+  de:['Funken, Rauch oder Brandgeruch','Aus Steckdose, Schalter, Verteiler oder Gerät',[W('Bei Flammen oder starkem Rauch: raus und 911 anrufen.'),'Niemals Wasser auf einen Elektrobrand schütten. Ein Feuerlöscher der Klasse C (oder ABC) ist nur für kleine Brände.','Wenn Sie den Verteiler mit trockenen Händen und Füßen sicher erreichen, schalten Sie den Automaten des Stromkreises oder den Hauptschalter aus.','Das Gerät nur ausstecken, wenn Stecker und Kabel nicht heiß oder beschädigt sind.','Den Stromkreis ausgeschaltet lassen und vor erneuter Nutzung von einem Elektriker prüfen lassen.']],
+  ja:['火花・煙・焦げ臭い','コンセント・スイッチ・分電盤・家電から',[W('炎や濃い煙があれば、外に出て 911 に電話。'),'電気火災に水をかけてはいけない。C 種（または ABC 種）消火器は小さな火にだけ使う。','乾いた手足で安全に分電盤まで行けるなら、その回路のブレーカーか主幹ブレーカーを切る。','プラグとコードが熱くなく傷んでいない場合だけ、家電のプラグを抜く。','回路は切ったままにし、電気工事士に点検してもらってから使う。']]},
+ {k:'shock',ic:'person',q:'electric shock',
+  en:['Someone got a shock','Person touching live wire or appliance',[W('Do not touch the person while they may still be in contact with the power.'),'Switch off the power at the breaker or main, or unplug it. If you cannot, push the source away with dry wood or plastic.','Call 911. A shock can affect the heart even when the person seems fine.','If they are not breathing normally and you are trained, start CPR. Use an AED if one is available.']],
+  zh:['有人觸電了','有人碰到帶電的電線或電器',[W('當事人可能仍接觸電源時，不要碰他。'),'在斷路器或總開關切斷電源，或拔掉插頭。無法做到時，用乾燥的木頭或塑膠把電源推開。','撥打 911。即使看起來沒事，觸電也可能影響心臟。','如果對方沒有正常呼吸而你受過訓練，就開始 CPR。附近有 AED 就使用。']],
+  de:['Jemand hat einen Stromschlag','Person berührt Leitung oder Gerät unter Spannung',[W('Die Person nicht berühren, solange sie noch mit dem Strom in Kontakt sein kann.'),'Strom am Automaten oder Hauptschalter abschalten oder den Stecker ziehen. Geht das nicht, die Quelle mit trockenem Holz oder Kunststoff wegschieben.','911 anrufen. Ein Stromschlag kann das Herz beeinträchtigen, auch wenn die Person gesund wirkt.','Atmet sie nicht normal und sind Sie geschult, mit der Herz-Lungen-Wiederbelebung beginnen. Einen AED benutzen, falls vorhanden.']],
+  ja:['誰かが感電した','充電部の電線や家電に触れている',[W('まだ電気に触れている可能性があるうちは、その人に触らない。'),'ブレーカーか主幹で電源を切るか、プラグを抜く。できなければ乾いた木やプラスチックで電源を押しのける。','911 に電話。本人が平気そうでも感電は心臓に影響することがある。','普段どおりの呼吸がなく、訓練を受けているなら心肺蘇生を始める。AED があれば使う。']]},
+ {k:'power',ic:'breaker',q:'breaker trips',
+  en:['No power or breaker keeps tripping','Lights out, outlets dead, breaker clicks off',['Check whether the neighbours have power too. If not, it is a utility outage: report it to the power company.','Look for a breaker in the middle position. Push it fully OFF, then back ON. Press RESET on any GFCI outlets in kitchens, bathrooms, garage and outdoors.','If it trips again, unplug everything on that circuit and try once more.',W('If it trips at once with nothing plugged in, or it is hot or smells burnt, leave it off and call an electrician.')]],
+  zh:['停電或斷路器一直跳','燈不亮、插座沒電、斷路器跳掉',['看看鄰居是否也停電。如果是，就是電力公司停電，請向電力公司通報。','找出停在中間位置的斷路器，先完全扳到 OFF，再扳回 ON。按下廚房、浴室、車庫和戶外 GFCI 插座的 RESET 鍵。','如果又跳，拔掉該迴路上所有電器的插頭，再試一次。',W('如果沒插任何東西也立刻跳，或摸起來發燙、有燒焦味，就保持關閉並找電工。')]],
+  de:['Kein Strom oder Sicherung fliegt immer raus','Licht aus, Steckdosen tot, Automat schaltet ab',['Prüfen, ob die Nachbarn Strom haben. Wenn nicht, ist es ein Netzausfall: dem Stromversorger melden.','Einen Automaten in Mittelstellung suchen. Ganz auf AUS drücken, dann wieder EIN. An GFCI-Steckdosen in Küche, Bad, Garage und draußen RESET drücken.','Löst er wieder aus, alles in diesem Stromkreis ausstecken und noch einmal versuchen.',W('Löst er sofort aus, obwohl nichts angeschlossen ist, oder ist er heiß bzw. riecht verbrannt: ausgeschaltet lassen und einen Elektriker rufen.')]],
+  ja:['停電・ブレーカーが何度も落ちる','照明が消えた、コンセントが使えない、ブレーカーが落ちる',['近所も停電しているか確認。そうなら電力会社の停電なので電力会社に連絡する。','中間の位置にあるブレーカーを探し、いったん完全に OFF にしてから ON に戻す。キッチン・浴室・ガレージ・屋外の GFCI コンセントの RESET を押す。','また落ちたら、その回路の機器をすべて抜いてもう一度試す。',W('何もつないでいないのにすぐ落ちる、熱い、焦げ臭い場合は、切ったままにして電気工事士を呼ぶ。')]]},
+ {k:'leak',ic:'drop',w:1,q:'main shutoff',
+  en:['Burst pipe or big leak','Water spraying, ceiling dripping, floor flooding',['Shut the main water valve: usually where the water line enters the house, near the meter, water heater or in the basement or garage. Turn it clockwise, or turn a lever a quarter turn across the pipe.',W('Keep away from water near outlets, cords or the panel. Do not walk in water to reach the panel; call the power company or an electrician if needed.'),'Open the lowest faucet in the house to drain the pipes.','If hot water is lost, turn the water heater to OFF or pilot (gas) or switch off its breaker (electric).','Take photos for insurance, mop up and run fans. Call a plumber.']],
+  zh:['水管爆裂或嚴重漏水','水在噴、天花板滴水、地板淹水',['關閉自來水總開關：通常在水管進屋處、水錶、熱水器附近，或在地下室、車庫。順時針轉緊，或把把手轉四分之一圈到與水管垂直。',W('遠離插座、電線或配電盤附近的積水。不要踩著水去配電盤；必要時打給電力公司或電工。'),'打開屋內最低處的水龍頭，把管內的水排掉。','如果熱水流失，把熱水器轉到 OFF 或「點火」位置（瓦斯型），或關掉它的斷路器（電熱型）。','拍照留存以便保險理賠，拖乾地面並開電扇。打電話找水管師傅。']],
+  de:['Rohrbruch oder großes Leck','Wasser spritzt, Decke tropft, Boden überflutet',['Hauptwasserabsperrung schließen: meist dort, wo die Leitung ins Haus kommt, beim Zähler, am Warmwasserbereiter, im Keller oder in der Garage. Im Uhrzeigersinn drehen oder den Hebel eine Vierteldrehung quer zum Rohr stellen.',W('Von Wasser nahe Steckdosen, Kabeln oder dem Verteiler fernhalten. Nicht durch Wasser zum Verteiler gehen; wenn nötig Stromversorger oder Elektriker rufen.'),'Den tiefsten Wasserhahn im Haus öffnen, um die Leitungen zu entleeren.','Geht Warmwasser verloren, den Warmwasserbereiter auf AUS bzw. Zündflamme (Gas) stellen oder seinen Automaten ausschalten (elektrisch).','Fotos für die Versicherung machen, aufwischen, Ventilatoren laufen lassen. Installateur rufen.']],
+  ja:['水道管の破裂・大きな水漏れ','水が噴き出す、天井から水が落ちる、床が水浸し',['水道の元栓を閉める：たいてい水道管が家に入る所、メーター・給湯器の近く、地下室やガレージにある。時計回りに回すか、レバーを管と直角になるよう 90 度回す。',W('コンセント・コード・分電盤の近くの水に近づかない。水の中を歩いて分電盤に行かない。必要なら電力会社か電気工事士に連絡。'),'家の一番低い蛇口を開けて配管の水を抜く。','お湯が抜けた場合、給湯器を OFF か種火（ガス式）にするか、ブレーカーを切る（電気式）。','保険用に写真を撮り、水を拭き取り扇風機を回す。配管工を呼ぶ。']]},
+ {k:'toilet',ic:'toilet',w:1,q:'toilet clog',
+  en:['Toilet is overflowing','Water rising over the bowl rim',['Do not flush again.','Lift the tank lid and push the flapper down over the drain hole, or lift the float to stop the filling.','Turn the shutoff valve on the wall behind the toilet clockwise until it stops.','Use a flange plunger to clear the clog, then turn the water back on slowly.','If several drains back up at once, the main sewer line may be blocked: see Sewer backup.']],
+  zh:['馬桶滿出來了','水位漲過馬桶邊緣',['不要再沖水。','掀開水箱蓋，把止水皮蓋壓回排水孔上，或把浮球往上提，停止進水。','把馬桶後方牆上的止水閥順時針轉到底。','用有凸緣的馬桶吸盤疏通，再慢慢把水打開。','如果好幾個排水口同時回堵，可能是污水主管堵塞：請看「污水倒灌」。']],
+  de:['WC läuft über','Wasser steigt über den Beckenrand',['Nicht noch einmal spülen.','Den Spülkastendeckel abnehmen und die Ablaufdichtung (Flapper) auf das Ablaufloch drücken oder den Schwimmer anheben, damit das Nachfüllen stoppt.','Das Eckventil an der Wand hinter dem WC im Uhrzeigersinn bis zum Anschlag zudrehen.','Die Verstopfung mit einem Pümpel mit Kragen lösen, dann das Wasser langsam wieder aufdrehen.','Stauen sich mehrere Abflüsse gleichzeitig, ist vielleicht die Hauptabwasserleitung verstopft: siehe Abwasserrückstau.']],
+  ja:['トイレがあふれている','水が便器のふちを越えそう',['もう流さない。','タンクのふたを開け、フロートバルブ（フラッパー）を排水口に押し下げるか、浮き玉を持ち上げて給水を止める。','トイレ後ろの壁にある止水栓を止まるまで時計回りに回す。','つば付きのラバーカップで詰まりを取り、ゆっくり水を戻す。','複数の排水口が同時に逆流するなら、下水の本管が詰まっている可能性：「下水の逆流」を参照。']]},
+ {k:'wh',ic:'heater',w:1,q:'water heater leak',
+  en:['Water heater leaking','Puddle under the tank or relief valve dripping',[W('Hot water and steam can burn. Keep away from the relief valve discharge pipe.'),'Turn off the heat: gas control to OFF, or switch off the breaker for an electric heater.','Close the cold water supply valve on top of the heater.','A relief valve that is discharging can mean too much temperature or pressure: leave it off and call a plumber.','A leak from the tank itself usually means the tank needs replacing.']],
+  zh:['熱水器漏水','水桶下方積水或洩壓閥滴水',[W('熱水和蒸氣會燙傷人。遠離洩壓閥的排水管。'),'關掉加熱：瓦斯控制鈕轉到 OFF，或關掉電熱水器的斷路器。','關閉熱水器頂部的冷水進水閥。','洩壓閥在排水，可能表示溫度或壓力過高：保持關閉並找水管師傅。','如果是水桶本身漏水，通常表示需要更換熱水器。']],
+  de:['Warmwasserbereiter undicht','Pfütze unter dem Speicher oder Sicherheitsventil tropft',[W('Heißes Wasser und Dampf verbrühen. Von der Ablaufleitung des Sicherheitsventils fernhalten.'),'Heizung abschalten: Gasregler auf AUS oder den Automaten des Elektrogeräts ausschalten.','Das Kaltwasser-Zulaufventil oben am Gerät schließen.','Ein abblasendes Sicherheitsventil kann zu hohe Temperatur oder zu hohen Druck bedeuten: ausgeschaltet lassen und einen Installateur rufen.','Leckt der Speicher selbst, muss er meist ersetzt werden.']],
+  ja:['給湯器の水漏れ','タンクの下に水たまり、または安全弁から水が垂れる',[W('お湯と蒸気はやけどの危険。安全弁の排水管に近づかない。'),'加熱を止める：ガスの操作つまみを OFF にするか、電気式ならブレーカーを切る。','給湯器上部の給水バルブを閉める。','安全弁から水が出ているのは温度か圧力が高すぎるサインのことがある：止めたままにして配管工を呼ぶ。','タンク本体からの漏れは、たいてい交換が必要。']]},
+ {k:'frozen',ic:'snow',w:1,q:'frozen pipe',
+  en:['Frozen pipe','Faucet gives little or no water in cold weather',['Open the faucet the pipe feeds, so melting water can flow out.','Warm the pipe slowly with a hair dryer, a heat lamp or warm towels, starting from the faucet end.',W('Never use an open flame or torch to thaw a pipe.'),'If the pipe has split, shut the main water valve before it thaws.','Afterwards, insulate the pipe and keep the cabinet doors open on cold nights.']],
+  zh:['水管結冰','天冷時水龍頭水很小或沒水',['打開這條水管通往的水龍頭，讓融化的水能流出來。','用吹風機、暖燈或溫熱毛巾，從水龍頭那一端開始慢慢加熱水管。',W('絕對不要用明火或噴燈解凍水管。'),'如果水管已經裂開，在解凍前先關閉自來水總開關。','之後替水管加上保溫，寒冷的夜晚把櫃門打開。']],
+  de:['Eingefrorene Leitung','Hahn gibt bei Kälte wenig oder kein Wasser',['Den Hahn öffnen, den die Leitung versorgt, damit Schmelzwasser abfließen kann.','Die Leitung langsam mit Föhn, Wärmelampe oder warmen Tüchern erwärmen, vom Hahn aus beginnend.',W('Niemals offene Flamme oder Lötbrenner zum Auftauen benutzen.'),'Ist das Rohr geplatzt, vor dem Auftauen die Hauptwasserabsperrung schließen.','Danach das Rohr dämmen und in kalten Nächten die Schranktüren offen lassen.']],
+  ja:['水道管の凍結','寒い日に蛇口から水が少ししか出ない・出ない',['その管につながる蛇口を開け、溶けた水が流れ出るようにする。','ドライヤー・ヒーターランプ・温かいタオルで、蛇口側からゆっくり温める。',W('解凍に直火やバーナーは絶対に使わない。'),'管が裂けていたら、溶ける前に水道の元栓を閉める。','その後は管に保温材を巻き、寒い夜は流し台の扉を開けておく。']]},
+ {k:'sewer',ic:'sewer',w:1,q:'sewer',
+  en:['Sewer backup','Dirty water coming up in tub, shower or floor drain',['Stop using water anywhere in the house: no flushing, showers, washer or dishwasher.',W('Sewage carries germs. Wear gloves and boots, keep children and pets away, and do not touch your face.'),'If water reaches outlets or appliances, keep away and shut the power only if you can do it from a dry spot.','Call a plumber or drain cleaning service to clear the main line. Clean and disinfect the area afterwards.']],
+  zh:['污水倒灌','浴缸、淋浴間或地板排水口冒出髒水',['全屋停止用水：不要沖馬桶、洗澡、用洗衣機或洗碗機。',W('污水帶有病菌。戴手套、穿雨鞋，讓小孩和寵物遠離，不要碰自己的臉。'),'如果水碰到插座或電器，請遠離，只有能站在乾燥處操作時才切斷電源。','找水管師傅或通管公司疏通主管。之後清潔並消毒該區域。']],
+  de:['Abwasserrückstau','Schmutzwasser kommt aus Wanne, Dusche oder Bodenablauf',['Im ganzen Haus kein Wasser mehr benutzen: nicht spülen, nicht duschen, keine Wasch- oder Spülmaschine.',W('Abwasser enthält Keime. Handschuhe und Stiefel tragen, Kinder und Haustiere fernhalten, nicht ins Gesicht fassen.'),'Erreicht Wasser Steckdosen oder Geräte, fernbleiben und den Strom nur abschalten, wenn Sie das von einer trockenen Stelle aus können.','Installateur oder Rohrreinigungsdienst rufen, um die Hauptleitung freizumachen. Danach den Bereich reinigen und desinfizieren.']],
+  ja:['下水の逆流','浴槽・シャワー・床の排水口から汚水が上がってくる',['家中で水を使わない：トイレを流さない、シャワー・洗濯機・食器洗い機も使わない。',W('汚水には病原菌がいる。手袋と長靴を着け、子どもとペットを近づけず、顔に触れない。'),'水がコンセントや家電に届いたら近づかず、乾いた場所から操作できる場合だけ電源を切る。','配管工か排水管清掃業者に本管の詰まりを取ってもらう。その後、その場所を清掃・消毒する。']]}
+];
+const em=e=>e[LANG]||e.en;
+function drawEmGrid(){$('egrid').innerHTML=EM.map(e=>{const [ti,su]=em(e);return `<button class="etile${e.w?' w':''}" data-e="${e.k}">${IC[e.ic]}<div><b>${esc(ti)}</b><span>${esc(su)}</span></div></button>`}).join('')}
+$('egrid').addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(b)showEm(b.dataset.e,true)});
+function showEm(k,scroll){
+ const e=EM.find(x=>x.k===k);if(!e)return;const [ti,,st]=em(e);
+ const rel=QA.length?searchEn(e.q).slice(0,6):[];
+ $('edet').innerHTML=`<div class="edet${e.w?' w':''}" id="edbox"><h3>${esc(ti)}</h3><ol>${st.map(s=>`<li>${s}</li>`).join('')}</ol>
+ <div class="acts"><button type="button" data-say="em">${t('em_read')}</button><button type="button" data-goen="${esc(e.q)}">${t('em_all')}</button></div></div>
+ ${rel.length?`<h3 style="font-size:24px;margin:20px 0 10px">${t('em_from')}</h3>`+rel.map(r=>card(r)).join(''):''}`;
+ $('edet').dataset.k=k;
+ if(scroll)$('edbox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- text of a row in the current language ---------- */
+function secName(code,fallback){return LANG!=='en'&&NAMES[LANG]?.[code]||fallback}
+function rowText(r){
+ const tr=LANG!=='en'&&TR[LANG]?.get(r[0]);
+ return tr?{q:tr[0],a:tr[1],ex:tr[2],sf:tr[3],dg:tr[4],en:false}:{q:r[2],a:r[3],ex:r[4],sf:r[5],dg:r[6],en:LANG!=='en'};
+}
+function hl(s0,terms){let s=esc(s0);if(!terms||!terms.length)return s;
+ for(const w of terms){if(!w)continue;s=s.replace(new RegExp('('+esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![^<]*>)','gi'),'<mark class="hl">$1</mark>')}return s}
+function card(r,terms){
+ const id=r[0],code=r[1].split(' ')[0],x=rowText(r);
+ return `<article class="qc${learned.has(id)?' learned':''}" data-id="${id}">
+ <div class="qn">Q${id} · <a href="#sec-${esc(code)}">${esc(code)} ${esc(secName(code,r[1].slice(code.length+1)))}</a>${x.en?`<span class="en-tag">${t('enonly')}</span>`:''}</div>
+ <div class="qh"><h3>${hl(x.q,terms)}</h3></div>
+ <p>${hl(x.a,terms)}</p>
+ ${x.ex?`<div class="box ex"><b>${t('ex')}</b>${hl(x.ex,terms)}</div>`:''}
+ ${x.sf?`<div class="box sf"><b>${t('sf')}</b>${hl(x.sf,terms)}</div>`:''}
+ ${x.dg?`<div class="box dg"><b>${t('dg')}</b>${esc(x.dg)}</div>`:''}
+ <div class="acts">
+  <button type="button" data-act="say">${t('say')}</button>
+  <button type="button" data-act="save" class="${saved.has(id)?'on':''}" aria-pressed="${saved.has(id)}">${saved.has(id)?t('saved'):t('save')}</button>
+  <button type="button" data-act="learn" class="${learned.has(id)?'on':''}" aria-pressed="${learned.has(id)}">${learned.has(id)?t('learned'):t('learn')}</button>
+  <button type="button" data-act="copy">${t('copy')}</button>
+ </div></article>`}
+function listInto(el,rows,terms,emptyMsg){
+ let n=0;const draw=()=>{const chunk=rows.slice(n,n+PAGE).map(r=>card(r,terms)).join('');n+=PAGE;
+  el.querySelector('.more')?.remove();el.insertAdjacentHTML('beforeend',chunk+(n<rows.length?`<button class="more" type="button">${t('more')} (${rows.length-n} ${t('left')})</button>`:''));};
+ el.innerHTML=rows.length?'':`<p class="empty">${emptyMsg||t('none')}</p>`;
+ if(rows.length)draw();
+ el.onclick=ev=>{if(ev.target.classList.contains('more'))draw()};
+}
+
+/* ---------- speech (say_instead rules for English) ---------- */
+let RULES=[];
+function buildRules(){
+ RULES=Object.entries(META.say||{}).sort((a,b)=>b[0].length-a[0].length).map(([k,v])=>{
+  if(k.startsWith('re:'))return [new RegExp(k.slice(3),'g'),v.replace(/\\(\d)/g,'$$$1')];
+  const e=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  if(/^[A-Za-z0-9][A-Za-z0-9 .&\/-]*$/.test(k)){const caps=/[A-Z]/.test(k)&&k===k.toUpperCase();return [new RegExp('\\b'+e+'(?![A-Za-z])',caps?'g':'gi'),v]}
+  return [new RegExp(e,'g'),' '+v+' ']});
+}
+function sayText(s){if(LANG==='en')for(const [re,v] of RULES)s=s.replace(re,v);return s.replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1').trim()}
+function speak(parts){
+ try{const ss=window.speechSynthesis;if(!ss)throw 0;ss.cancel();
+  const L=SPEECH[LANG],voices=ss.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(L.slice(0,2)));
+  const vo=voices.find(v=>v.lang.replace('_','-').toLowerCase()===L.toLowerCase()&&/natural|google|neural|online/i.test(v.name))||voices.find(v=>v.lang.replace('_','-').toLowerCase()===L.toLowerCase())||voices[0];
+  parts.filter(Boolean).forEach((p,i,arr)=>{const u=new SpeechSynthesisUtterance(sayText(p));u.lang=L;if(vo)u.voice=vo;
+   if(i===arr.length-1)u.onend=u.onerror=()=>{$('speak').style.display='none'};ss.speak(u)});
+  $('speak').style.display='block';
+ }catch(e){flash(t('nospeech'))}
+}
+$('speak').onclick=()=>{try{speechSynthesis.cancel()}catch(e){};$('speak').style.display='none'};
+function flash(m){$('load').textContent=m;setTimeout(()=>{if($('load').textContent===m)$('load').textContent=''},3000)}
+const colon=LANG=>/zh|ja/.test(LANG)?'：':': ';
+function sayRow(r,withAnswer=true){const x=rowText(r),c=colon(LANG);
+ return withAnswer?[t('q')+' '+r[0]+c+x.q,x.a,x.ex&&t('ex')+c+x.ex,x.sf&&t('sf')+c+x.sf]:[t('q')+c+x.q]}
+
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.goen){$('q').value=b.dataset.goen;go('search');return}
+ if(b.dataset.say==='em'){const e=EM.find(x=>x.k===$('edet').dataset.k);if(e){const [ti,,st]=em(e);speak([ti,...st.map(s=>s.replace(/<[^>]+>/g,''))])}return}
+ const act=b.dataset.act;if(!act)return;
+ const art=b.closest('[data-id]');const id=+art.dataset.id;const r=BYID.get(id);if(!r)return;
+ if(act==='say')speak(sayRow(r));
+ if(act==='save'||act==='learn'){const set=act==='save'?saved:learned;set.has(id)?set.delete(id):set.add(id);store.set(act==='save'?'saved':'learned',[...set]);
+  const on=set.has(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=act==='save'?(on?t('saved'):t('save')):(on?t('learned'):t('learn'));
+  if(act==='learn')art.classList.toggle('learned',on)}
+ if(act==='copy'){const x=rowText(r),c=colon(LANG);const s=`Q${id}. ${x.q}\n${x.a}${x.ex?'\n'+t('ex')+c+x.ex:''}${x.sf?'\n'+t('sf')+c+x.sf:''}`;
+  navigator.clipboard?.writeText(s).then(()=>{b.textContent=t('copied')},()=>{})}
+});
+
+/* ---------- search: current language plus English ---------- */
+const STOP=new Set(['the','a','an','to','of','and','or','is','in','on','my','i','how','do','what','why','it','for','does','can','with','when','should','me','der','die','das','und','ist','ein','eine','wie','was']);
+function terms(q){return (q.toLowerCase().match(/[\p{L}\p{N}°&\/.-]+/gu)||[]).map(w=>w.replace(/^\.+|\.+$/g,'')).filter(w=>w&&!STOP.has(w))}
+function index(lang){
+ if(IDX[lang])return IDX[lang];
+ IDX[lang]=QA.map(r=>{const tr=lang!=='en'&&TR[lang]?.get(r[0]);
+  const en=(r[2]+' \u0001 '+r[3]+' '+r[4]+' '+r[5]+' '+r[1]).toLowerCase();
+  const o=new String(tr?(tr[0]+' \u0001 '+tr[1]+' '+tr[2]+' '+tr[3]+' '+(NAMES[lang]?.[r[1].split(' ')[0]]||'')).toLowerCase()+' \u0002 '+en:en);o.qlen=(tr?tr[0]:r[2]).length;return o});
+ return IDX[lang];
+}
+function searchIn(lang,q,part){
+ const ts=terms(q);if(!ts.length)return[];const ix=index(lang),ql=q.toLowerCase().trim(),out=[];
+ for(let i=0;i<QA.length;i++){const r=QA[i];if(part&&r[1][0]!==part)continue;const s=ix[i];
+  let ok=true,score=0;for(const w of ts){const p=s.indexOf(w);if(p<0){ok=false;break}score+=p<s.qlen?5:1}
+  if(!ok)continue;if(s.slice(0,s.qlen).includes(ql))score+=10;out.push([score,r])}
+ return out.sort((a,b)=>b[0]-a[0]||a[1][0]-b[1][0]).map(x=>x[1]);
+}
+const searchEn=q=>searchIn('en',q);
+function runSearch(){
+ const q=$('q').value.trim();const part=$('spart').value;
+ if(!q){$('stitle').textContent=t('search');$('scount').textContent=t('typ');$('slist').innerHTML='';return}
+ const rows=searchIn(LANG,q,part);$('stitle').textContent='“'+q+'”';
+ $('scount').textContent=rows.length.toLocaleString()+' '+t('found');
+ listInto($('slist'),rows,terms(q));
+}
+$('sform').addEventListener('submit',ev=>{ev.preventDefault();$('q').blur();if(location.hash==='#search'){runSearch();showView('search')}else location.hash='search'});
+$('spart').onchange=runSearch;
+
+/* ---------- browse ---------- */
+let curPart=store.get('part','A'),curSec=null;
+const partName=k=>LANG!=='en'&&NAMES[LANG]?.[k]||META.parts[k];
+const partLabel=k=>LANG==='zh'?`第 ${k} 部分：${partName(k)}`:LANG==='ja'?`第 ${k} 部：${partName(k)}`:`${t('part')} ${k}: ${partName(k)}`;
+function drawParts(){
+ const opts=Object.keys(META.parts).map(k=>`<option value="${k}">${esc(partLabel(k))}</option>`).join('');
+ document.querySelectorAll('#spart,#ppart').forEach(s=>{const keep=s.value;s.innerHTML=`<option value="">${t('allp')}</option>`+opts;s.value=keep});
+ $('parts').innerHTML=Object.keys(META.parts).map(k=>`<button class="chip${k===curPart?' on':''}" data-p="${k}">${k} · ${esc(partName(k))}</button>`).join('');
+ drawSecs();
+}
+function drawSecs(){
+ $('secs').innerHTML=SECS.filter(s=>s.code[0]===curPart).map(s=>{const done=s.ids.filter(i=>learned.has(i)).length;
+  return `<button class="sec${s.code===curSec?' on':''}" data-s="${esc(s.code)}"><span><b>${esc(s.code)}</b> ${esc(secName(s.code,s.name))}</span><i>${s.ids.length}</i><span class="bar" title="${done} / ${s.ids.length}"><b style="width:${Math.round(100*done/s.ids.length)}%"></b></span></button>`}).join('');
+}
+$('parts').onclick=ev=>{const b=ev.target.closest('[data-p]');if(!b)return;curPart=b.dataset.p;store.set('part',curPart);curSec=null;drawParts();$('blist').innerHTML=''};
+$('secs').onclick=ev=>{const b=ev.target.closest('[data-s]');if(b)location.hash='sec-'+b.dataset.s};
+function openSec(code){
+ const s=SECS.find(x=>x.code===code);if(!s)return false;
+ curPart=code[0];curSec=code;drawParts();
+ listInto($('blist'),s.ids.map(i=>BYID.get(i)));
+ const h=document.createElement('h3');h.style.cssText='font-size:28px;margin:6px 0 12px';h.textContent=`${s.code} ${secName(s.code,s.name)} (${s.ids.length} ${t('qs')})`;$('blist').prepend(h);
+ return true;
+}
+
+/* ---------- practice ---------- */
+let pcur=null,pshown=false;
+function pool(){const p=$('ppart').value,un=$('punl').checked;return QA.filter(r=>(!p||r[1][0]===p)&&(!un||!learned.has(r[0])))}
+function nextP(){const pl=pool();pshown=false;pcur=pl.length?pl[Math.floor(Math.random()*pl.length)]:null;drawP()}
+function drawP(){
+ const el=$('prac');
+ if(!pcur)el.innerHTML=`<p>${t('pr_done')}</p>`;
+ else{const x=rowText(pcur),code=pcur[1].split(' ')[0];
+ el.innerHTML=`<div class="qn">Q${pcur[0]} · ${esc(code)} ${esc(secName(code,pcur[1].slice(code.length+1)))}${x.en?`<span class="en-tag">${t('enonly')}</span>`:''}</div><h3>${esc(x.q)}</h3>
+ ${pshown?`<p>${esc(x.a)}</p>${x.ex?`<div class="box ex"><b>${t('ex')}</b>${esc(x.ex)}</div>`:''}${x.sf?`<div class="box sf"><b>${t('sf')}</b>${esc(x.sf)}</div>`:''}`:''}
+ <div class="pbtns">${pshown?`<button class="pri" type="button" id="pgot">${t('pr_got')}</button><button type="button" id="pnext">${t('pr_next')}</button>`:`<button class="pri" type="button" id="pshow">${t('pr_show')}</button><button type="button" id="pskip">${t('pr_skip')}</button>`}
+ <button type="button" id="psay">${t('say')}</button></div>`;}
+ const tot=QA.length,l=learned.size;
+ $('pstat').innerHTML=`<div><b>${l.toLocaleString()}</b>${t('st_l')}</div><div><b>${(tot-l).toLocaleString()}</b>${t('st_g')}</div><div><b>${tot?Math.round(100*l/tot):0}%</b>${t('st_p')}</div><div><b>${saved.size}</b>${t('st_s')}</div>`;
+}
+$('prac').onclick=ev=>{const id=ev.target.id;if(!pcur)return;
+ if(id==='pshow'){pshown=true;drawP()}
+ if(id==='pskip'||id==='pnext')nextP();
+ if(id==='pgot'){learned.add(pcur[0]);store.set('learned',[...learned]);nextP()}
+ if(id==='psay')speak(sayRow(pcur,pshown))};
+$('ppart').onchange=nextP;$('punl').onchange=nextP;
+
+/* ---------- my home ---------- */
+const HID=['h_water','h_street','h_gas','h_panel','h_sub','h_wh','h_fur','h_gasco','h_powco','h_plumb','h_elec','h_other'];
+const hv=store.get('home',{});
+function drawHome(){const L=t('home');$('home').innerHTML=HID.map((id,i)=>`<label for="${id}">${esc(L[i][0])}<input id="${id}" placeholder="${esc(L[i][1])}" value="${esc(hv[id]||'')}"></label>`).join('')}
+$('home').addEventListener('input',ev=>{hv[ev.target.id]=ev.target.value;store.set('home',hv)});
+
+/* ---------- language ---------- */
+function applyLang(){
+ document.documentElement.lang=LANG==='zh'?'zh-Hant-TW':LANG;
+ document.title=t('title');
+ document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
+ document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=t(e.dataset.tp)});
+ $('lang').value=LANG;drawEmGrid();drawHome();
+}
+$('lang').onchange=async()=>{LANG=$('lang').value;store.set('lang',LANG);applyLang();await loadLang(LANG);route()};
+async function loadLang(lang){
+ if(lang==='en'||TR[lang])return;
+ try{const rows=await getLang(lang);TR[lang]=new Map(rows.map(r=>[r[0],r.slice(1)]));delete IDX[lang]}
+ catch(e){TR[lang]=new Map()}
+}
+
+/* ---------- routing ---------- */
+function showView(v){
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+}
+function go(v){if(location.hash==='#'+v)route();else location.hash=v}
+function route(){
+ const h=location.hash.slice(1)||'emergency';
+ if(h.startsWith('sec-')){showView('browse');if(QA.length&&openSec(h.slice(4)))$('blist').scrollIntoView({block:'start'});return}
+ const m=h.match(/^q(\d+)$/);
+ if(m){showView('q');const r=BYID.get(+m[1]);$('qone').innerHTML=r?card(r):`<p class="empty">${t('notf')}</p>`;return}
+ const v=['emergency','browse','saved','practice','myhome','search'].includes(h)?h:'emergency';
+ showView(v);
+ if(!QA.length)return;
+ if(v==='search')runSearch();
+ if(v==='saved')listInto($('svlist'),[...saved].sort((a,b)=>a-b).map(i=>BYID.get(i)).filter(Boolean),null,t('sv_none'));
+ if(v==='practice')drawP(),pcur||nextP();
+ if(v==='browse'){drawParts();if(curSec)openSec(curSec)}
+ if(v==='emergency'&&$('edet').dataset.k)showEm($('edet').dataset.k)
+}
+addEventListener('hashchange',route);
+applyLang();route();
+
+/* ---------- data ---------- */
+async function getJSON(url,onp){
+ const res=await fetch(url);if(!res.ok)throw new Error(res.status);
+ if(!res.body||!onp)return res.json();
+ const rd=res.body.getReader();const chunks=[];let got=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;onp(got)}
+ const all=new Uint8Array(got);let o=0;for(const c of chunks){all.set(c,o);o+=c.length}
+ return JSON.parse(new TextDecoder().decode(all));
+}
+async function getBase(){
+ const [meta,names]=await Promise.all([getJSON('meta.json'),getJSON('names.json')]);
+ const qa=await getJSON('qa.json',n=>{$('load').textContent=t('loading')+' '+(n/1048576).toFixed(1)+' MB'});
+ return {meta,names,qa};
+}
+const getLang=l=>getJSON('qa_'+l+'.json');
+(async()=>{
+ try{
+  $('load').textContent=t('loading');
+  const d=await getBase();META=d.meta;NAMES=d.names;buildRules();QA=d.qa;
+  const m=new Map();
+  QA.forEach(r=>{BYID.set(r[0],r);const code=r[1].split(' ')[0];if(!m.has(code))m.set(code,{code,name:r[1].slice(code.length+1),ids:[]});m.get(code).ids.push(r[0])});
+  SECS=[...m.values()];
+  await loadLang(LANG);
+  $('load').textContent=QA.length.toLocaleString()+' '+t('ready');
+  setTimeout(()=>{if($('load').textContent.includes(t('ready')))$('load').textContent=''},2500);
+  applyLang();route();
+ }catch(e){$('load').textContent=t('loadfail')}
+})();
+}
+
+</script>
+</body>
+</html>
